@@ -1,0 +1,300 @@
+---
+import { emirates, contact } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <span class="brand-chip">
+        <img src="/logo.png" alt="GoDesign Technologies" width="78" height="26" />
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="/">Home</a>
+      {emirates.map((e) => <a href={`/${e.slug}/`}>{e.name}</a>)}
+      <a href="/contact/">Contact</a>
+    </nav>
+
+    <div class="header-cta">
+      <button type="button" class="btn btn-primary btn-sm" data-open-wa-modal>
+        Get a Plan <Icon name="arrow" size={16} />
+      </button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+<aside class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <div class="drawer-top">
+    <span class="brand-chip">
+      <img src="/logo.png" alt="GoDesign Technologies" width="78" height="26" />
+    </span>
+    <button class="drawer-close" id="drawer-close" aria-label="Close menu">
+      <Icon name="close" size={20} />
+    </button>
+  </div>
+
+  <nav class="drawer-nav" aria-label="Primary">
+    <a href="/">Home</a>
+    {emirates.map((e) => <a href={`/${e.slug}/`}>{e.name}</a>)}
+    <a href="/contact/">Contact</a>
+  </nav>
+
+  <div class="drawer-bottom">
+    <button type="button" class="btn btn-primary" data-open-wa-modal>
+      Get a Tailored Plan <Icon name="arrow" size={16} />
+    </button>
+    <a class="drawer-whatsapp" href={`https://wa.me/${contact.whatsappUAEHref}`} target="_blank" rel="noopener">
+      <Icon name="whatsapp" size={16} /> {contact.whatsappUAE}
+    </a>
+  </div>
+</aside>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding-block: 18px;
+    transition: background 0.4s ease, padding 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-header.scrolled {
+    background: rgba(6, 9, 22, 0.72);
+    backdrop-filter: blur(16px);
+    padding-block: 12px;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(244, 246, 255, 0.96);
+    border-radius: 12px;
+    padding: 7px 14px;
+    box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .brand:hover .brand-chip {
+    transform: translateY(-2px);
+  }
+
+  .brand-chip img {
+    height: 26px;
+    width: auto;
+    display: block;
+  }
+
+  .nav-desktop {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .nav-desktop a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--ink-300);
+    transition: color 0.25s ease, background 0.25s ease;
+  }
+
+  .nav-desktop a:hover {
+    color: var(--ink-100);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .header-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-sm {
+    padding: 11px 18px;
+    font-size: 13.5px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--ink-100);
+    border-radius: 12px;
+    padding: 9px;
+    cursor: pointer;
+  }
+
+  /* Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    background: rgba(4, 6, 14, 0.65);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200;
+    width: min(340px, 86vw);
+    display: flex;
+    flex-direction: column;
+    background: var(--navy-900);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -20px 0 60px -20px rgba(0, 0, 0, 0.6);
+    padding: 20px 22px 28px;
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+
+  .drawer-close {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--ink-100);
+    border-radius: 12px;
+    padding: 9px;
+    cursor: pointer;
+  }
+
+  .drawer-nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .drawer-nav a {
+    padding: 16px 4px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink-300);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    transition: color 0.25s ease, padding-left 0.25s ease;
+  }
+
+  .drawer-nav a:hover {
+    color: var(--orange-400);
+    padding-left: 10px;
+  }
+
+  .drawer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .drawer-bottom .btn {
+    justify-content: center;
+  }
+
+  .drawer-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-300);
+  }
+
+  @media (min-width: 980px) {
+    .nav-desktop {
+      display: flex;
+    }
+    .menu-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const closeBtn = document.getElementById('drawer-close');
+  const drawer = document.getElementById('nav-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const openDrawer = () => {
+    drawer?.classList.add('open');
+    backdrop?.classList.add('open');
+    drawer?.setAttribute('aria-hidden', 'false');
+    toggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    (window as any).__lenis?.stop();
+  };
+
+  const closeDrawer = () => {
+    drawer?.classList.remove('open');
+    backdrop?.classList.remove('open');
+    drawer?.setAttribute('aria-hidden', 'true');
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    (window as any).__lenis?.start();
+  };
+
+  toggle?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+
+  drawer?.querySelectorAll('a, button').forEach((el) => el.addEventListener('click', closeDrawer));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 980) closeDrawer();
+  });
+</script>

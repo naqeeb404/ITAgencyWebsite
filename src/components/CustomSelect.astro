@@ -1,0 +1,190 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  options: readonly string[];
+  placeholder: string;
+  required?: boolean;
+}
+
+const { name, options, placeholder, required = false } = Astro.props;
+---
+
+<div class="custom-select" data-custom-select>
+  <select name={name} class="native-select" tabindex="-1" aria-hidden="true">
+    <option value="" selected>{placeholder}</option>
+    {options.map((o) => <option value={o}>{o}</option>)}
+  </select>
+
+  <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" data-required={required}>
+    <span class="select-value" data-empty="true">{placeholder}</span>
+    <Icon name="chevron" size={16} />
+  </button>
+
+  <ul class="select-list" role="listbox" hidden>
+    {options.map((o) => (
+      <li role="option" tabindex="-1" data-value={o}>{o}</li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .custom-select {
+    position: relative;
+  }
+
+  .native-select {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: var(--ink-100);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 13px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .select-trigger:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .select-trigger[aria-expanded='true'] {
+    border-color: var(--orange-500);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .select-trigger.has-error {
+    border-color: rgba(255, 93, 115, 0.6);
+  }
+
+  .select-value[data-empty='true'] {
+    color: var(--ink-500);
+  }
+
+  .select-trigger :global(svg) {
+    flex-shrink: 0;
+    color: var(--ink-500);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .select-trigger[aria-expanded='true'] :global(svg) {
+    transform: rotate(180deg);
+    color: var(--orange-400);
+  }
+
+  .select-list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 20;
+    max-height: 240px;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--navy-800);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .select-list li {
+    padding: 11px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--ink-300);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .select-list li:hover,
+  .select-list li.is-active {
+    background: rgba(245, 130, 31, 0.14);
+    color: var(--ink-100);
+  }
+
+  .select-list li.is-selected {
+    color: var(--orange-400);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-custom-select]').forEach((root) => {
+    const select = root.querySelector<HTMLSelectElement>('.native-select');
+    const trigger = root.querySelector<HTMLButtonElement>('.select-trigger');
+    const valueEl = root.querySelector<HTMLElement>('.select-value');
+    const list = root.querySelector<HTMLUListElement>('.select-list');
+    const options = Array.from(root.querySelectorAll<HTMLLIElement>('.select-list li'));
+    if (!select || !trigger || !valueEl || !list) return;
+
+    const close = () => {
+      list.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    };
+
+    const open = () => {
+      list.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+
+    trigger.addEventListener('click', () => {
+      if (list.hidden) open();
+      else close();
+    });
+
+    options.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const val = opt.dataset.value || '';
+        select.value = val;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        valueEl.textContent = opt.textContent;
+        valueEl.removeAttribute('data-empty');
+        options.forEach((o) => o.classList.remove('is-selected'));
+        opt.classList.add('is-selected');
+        trigger.classList.remove('has-error');
+        close();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const form = root.closest('form');
+    const isRequired = trigger.dataset.required === 'true';
+    if (form && isRequired) {
+      form.addEventListener('submit', (e) => {
+        if (!select.value) {
+          e.preventDefault();
+          trigger.classList.add('has-error');
+          trigger.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+  });
+</script>

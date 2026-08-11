@@ -1,0 +1,169 @@
+---
+const steps = [
+  { n: '01', title: 'Discover', desc: 'We map your emirate, industry and the exact intent you should own.' },
+  { n: '02', title: 'Design', desc: 'A bold, on-brand layout built for conversion, not just decoration.' },
+  { n: '03', title: 'Build', desc: 'Fast, animated, mobile-first pages shipped on Netlify with zero backend.' },
+  { n: '04', title: 'Launch', desc: 'We hand over a live site plus the plan to keep it ranking locally.' },
+];
+---
+
+<section class="process-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="reveal">How a GoDesign project <span class="grad-text">actually moves.</span></h2>
+      <p class="reveal">Four stages, one continuous line. No black boxes in between.</p>
+    </div>
+
+    <div class="timeline">
+      <svg class="timeline-line" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="2" x2="1000" y2="2" class="line-track" />
+        <line x1="0" y1="2" x2="1000" y2="2" class="line-draw" />
+      </svg>
+
+      <div class="timeline-steps">
+        {steps.map((s, i) => (
+          <div class="step reveal" style={`transition-delay:${i * 90}ms`}>
+            <div class="step-node">
+              <span>{s.n}</span>
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-section {
+    padding-block: var(--section-pad);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+  }
+
+  .timeline {
+    position: relative;
+    margin-top: 20px;
+  }
+
+  .timeline-line {
+    display: none;
+  }
+
+  .timeline-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .step {
+    position: relative;
+    padding-left: 28px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .step-node {
+    position: absolute;
+    left: -19px;
+    top: 0;
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--navy-900);
+    border: 1px solid rgba(245, 130, 31, 0.4);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .step-node span {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--orange-400);
+  }
+
+  .step h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .step p {
+    color: var(--ink-500);
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 42ch;
+  }
+
+  .step:hover .step-node {
+    transform: scale(1.12);
+    background: var(--orange-500);
+    box-shadow: 0 0 0 6px rgba(245, 130, 31, 0.14);
+  }
+
+  .step:hover .step-node span {
+    color: var(--navy-950);
+  }
+
+  @media (min-width: 860px) {
+    .timeline-line {
+      display: block;
+      width: 100%;
+      height: 4px;
+      margin-bottom: 60px;
+      overflow: visible;
+    }
+
+    .line-track {
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 2;
+    }
+
+    .line-draw {
+      stroke: var(--orange-500);
+      stroke-width: 2;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+
+    .line-draw.is-drawn {
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+      stroke-dashoffset: 0;
+    }
+
+    .timeline-steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .step {
+      padding-left: 0;
+      padding-top: 30px;
+      border-left: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .step-node {
+      left: 0;
+      top: -19px;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const line = document.querySelector('.line-draw');
+  if (line) {
+    ScrollTrigger.create({
+      trigger: '.timeline',
+      start: 'top 75%',
+      once: true,
+      onEnter: () => line.classList.add('is-drawn'),
+    });
+  }
+</script>

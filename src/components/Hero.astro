@@ -1,0 +1,660 @@
+---
+import { emirates } from '../data/site';
+import Icon from './Icon.astro';
+
+// Stylized, abstract node positions echoing the UAE's rough NE-to-SW layout.
+// Not a literal/geographic map — a designed network graphic.
+const layout = [
+  { x: 250, y: 36 },   // Ras Al Khaimah
+  { x: 232, y: 108 },  // Umm Al Quwain
+  { x: 300, y: 150 },  // Fujairah (east coast)
+  { x: 214, y: 158 },  // Ajman
+  { x: 196, y: 206 },  // Sharjah
+  { x: 148, y: 258 },  // Dubai
+  { x: 84, y: 366 },   // Abu Dhabi
+];
+const nodes = emirates.map((e, i) => ({ ...e, ...layout[i] }));
+const links = nodes.slice(0, -1).map((_, i) => [i, i + 1]);
+
+const headlineLine1 = ['Digital', 'agency', 'services'];
+const headlineLine2 = ['across', 'the', 'UAE.'];
+---
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img
+      class="hero-photo"
+      src="/images/hero-bg.jpg"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-overlay"></div>
+    <div class="grid-lines"></div>
+    <div class="orb orb-a" data-parallax="0.06"></div>
+    <div class="orb orb-b" data-parallax="0.1"></div>
+    <div class="orb orb-c" data-parallax="-0.08"></div>
+    <span class="ring ring-a"></span>
+    <span class="ring ring-b"></span>
+    <span class="ring ring-c"></span>
+    <span class="shape shape-a"></span>
+    <span class="shape shape-b"></span>
+    <span class="shape shape-c"></span>
+    <span class="plus plus-a">+</span>
+    <span class="plus plus-b">+</span>
+    <span class="dot dot-a"></span>
+    <span class="dot dot-b"></span>
+    <span class="dot dot-c"></span>
+    <span class="dot dot-d"></span>
+    <span class="dot dot-e"></span>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1 class="split-heading">
+        <span class="split-line">
+          {headlineLine1.map((w) => <span class="split-word"><span class="split-word-inner">{w}</span></span>)}
+        </span>
+        <span class="split-line">
+          {headlineLine2.map((w) => <span class="split-word"><span class="split-word-inner grad-text">{w}</span></span>)}
+        </span>
+      </h1>
+      <p class="hero-sub reveal">
+        Web development, SEO, CRM and automation delivered locally in every emirate.
+        Pick your city and see exactly what we build.
+      </p>
+      <div class="hero-actions reveal">
+        <button type="button" class="btn btn-primary" data-open-wa-modal>
+          Get a Tailored Plan <Icon name="arrow" size={17} />
+        </button>
+        <a class="btn btn-ghost" href="#emirates">Explore Emirates</a>
+      </div>
+
+      <div class="hero-tiles reveal">
+        <a href="#emirates" class="hero-tile">
+          <span class="hero-tile-icon"><Icon name="pin" size={18} /></span>
+          <span class="hero-tile-body">
+            <strong>Explore by Emirate</strong>
+            <em>
+              <span data-count="7">0</span> emirates covered
+            </em>
+          </span>
+          <span class="hero-tile-arrow"><Icon name="arrow" size={16} /></span>
+        </a>
+        <a href="#services" class="hero-tile">
+          <span class="hero-tile-icon"><Icon name="crm" size={18} /></span>
+          <span class="hero-tile-body">
+            <strong>Our Services</strong>
+            <em>
+              <span data-count="5">0</span> core offerings
+            </em>
+          </span>
+          <span class="hero-tile-arrow"><Icon name="arrow" size={16} /></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-map reveal">
+      <svg viewBox="0 0 380 430" class="map-svg" role="img" aria-label="Map of GoDesign coverage across the seven emirates">
+        <defs>
+          <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--orange-400)" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="var(--orange-400)" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        {links.map(([a, b]) => (
+          <line
+            class="map-link"
+            x1={nodes[a].x} y1={nodes[a].y}
+            x2={nodes[b].x} y2={nodes[b].y}
+          />
+        ))}
+
+        {nodes.map((n, i) => (
+          <g class="map-node-pos" transform={`translate(${n.x} ${n.y})`}>
+            <a href={`/${n.slug}/`} class="map-node-link" aria-label={n.name}>
+              <g class="map-node" style={`--delay:${i * 90}ms`}>
+                <circle r="24" fill="url(#nodeGlow)" class="node-glow" />
+                <circle r="6.5" class="node-dot" style={`fill:${n.accent}`} />
+                <circle r="6.5" class="node-ring" style={`stroke:${n.accent}`} />
+                <text x="14" y="4" class="node-label">{n.name}</text>
+              </g>
+            </a>
+          </g>
+        ))}
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-cue reveal" aria-hidden="true">
+    <span></span>
+    Scroll
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 0;
+    padding-top: clamp(128px, 20vh, 200px);
+    padding-bottom: 56px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    opacity: 0.5;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(55% 45% at 12% 10%, rgba(245, 130, 31, 0.22), transparent 70%),
+      linear-gradient(115deg, rgba(5, 7, 15, 0.72) 0%, rgba(5, 7, 15, 0.5) 40%, rgba(5, 7, 15, 0.88) 100%),
+      linear-gradient(180deg, rgba(5, 7, 15, 0.35) 0%, var(--navy-950) 92%);
+  }
+
+  .grid-lines {
+    position: absolute;
+    inset: -1px;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%);
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+  }
+
+  .orb-a {
+    width: 480px;
+    height: 480px;
+    background: var(--orange-500);
+    top: -160px;
+    right: -120px;
+    opacity: 0.28;
+  }
+
+  .orb-b {
+    width: 360px;
+    height: 360px;
+    background: #3a4bd6;
+    bottom: -140px;
+    left: -100px;
+    opacity: 0.3;
+  }
+
+  .orb-c {
+    width: 260px;
+    height: 260px;
+    background: #2fd9c4;
+    top: 40%;
+    left: 30%;
+    opacity: 0.14;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+  }
+
+  .ring-a {
+    width: 220px;
+    height: 220px;
+    top: 12%;
+    left: 6%;
+    animation: spin-slow 46s linear infinite;
+  }
+
+  .ring-b {
+    width: 130px;
+    height: 130px;
+    bottom: 16%;
+    left: 18%;
+    border-style: solid;
+    border-color: rgba(245, 130, 31, 0.28);
+    animation: spin-slow 32s linear infinite reverse;
+  }
+
+  .ring-c {
+    width: 90px;
+    height: 90px;
+    top: 30%;
+    right: 8%;
+    border-color: rgba(62, 166, 255, 0.26);
+    animation: spin-slow 24s linear infinite;
+  }
+
+  .shape {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .shape-a {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(245, 130, 31, 0.45), transparent);
+    border: 1px solid rgba(245, 130, 31, 0.4);
+    top: 22%;
+    right: 12%;
+    animation: float-y 7s ease-in-out infinite;
+  }
+
+  .shape-b {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(62, 166, 255, 0.6);
+    bottom: 26%;
+    right: 22%;
+    animation: float-y 5.5s ease-in-out infinite 0.6s;
+  }
+
+  .shape-c {
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(47, 217, 196, 0.4);
+    background: rgba(47, 217, 196, 0.08);
+    top: 62%;
+    left: 10%;
+    transform: rotate(45deg);
+    animation: float-rotate 9s ease-in-out infinite;
+  }
+
+  .plus {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(245, 130, 31, 0.45);
+    pointer-events: none;
+    animation: float-y 6.5s ease-in-out infinite;
+  }
+
+  .plus-a {
+    top: 16%;
+    right: 30%;
+  }
+
+  .plus-b {
+    bottom: 30%;
+    left: 8%;
+    color: rgba(255, 255, 255, 0.3);
+    animation-delay: 1s;
+    animation-duration: 8s;
+  }
+
+  .dot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  .dot-a { top: 18%; left: 34%; animation-delay: 0s; }
+  .dot-b { top: 46%; right: 16%; animation-delay: 0.7s; background: rgba(245, 130, 31, 0.7); }
+  .dot-c { bottom: 20%; left: 42%; animation-delay: 1.4s; }
+  .dot-d { top: 66%; right: 34%; animation-delay: 2.1s; background: rgba(62, 166, 255, 0.7); }
+  .dot-e { top: 8%; left: 60%; animation-delay: 2.8s; }
+
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  @keyframes float-rotate {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(58deg) translateY(-14px); }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.8); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring, .shape, .plus, .dot {
+      animation: none;
+    }
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .split-heading {
+    font-size: clamp(2.5rem, 5.8vw, 4.4rem);
+    max-width: 15ch;
+  }
+
+  .split-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  .split-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    margin-right: 0.24em;
+  }
+
+  .split-word-inner {
+    display: inline-block;
+    transform: translateY(115%);
+    will-change: transform;
+  }
+
+  .hero-sub {
+    margin-top: 26px;
+    font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+    color: var(--ink-300);
+    max-width: 46ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  .hero-tiles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 52px;
+    max-width: 460px;
+  }
+
+  .hero-tile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, background 0.4s ease;
+  }
+
+  .hero-tile-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(245, 130, 31, 0.28), rgba(245, 130, 31, 0.08));
+    color: var(--orange-400);
+  }
+
+  .hero-tile-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+  }
+
+  .hero-tile-body strong {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-100);
+  }
+
+  .hero-tile-body em {
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--ink-500);
+  }
+
+  .hero-tile-arrow {
+    display: grid;
+    place-items: center;
+    color: var(--ink-500);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+  }
+
+  .hero-tile:hover {
+    transform: translateX(4px);
+    border-color: rgba(245, 130, 31, 0.4);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-tile:hover .hero-tile-arrow {
+    transform: translateX(4px);
+    color: var(--orange-400);
+  }
+
+  @media (min-width: 560px) {
+    .hero-tiles {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .hero-map {
+    display: flex;
+    justify-content: center;
+  }
+
+  .map-svg {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .map-link {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 5;
+  }
+
+  .map-node-link {
+    cursor: pointer;
+  }
+
+  .map-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: node-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay);
+  }
+
+  @keyframes node-in {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .node-glow {
+    opacity: 0.3;
+    transition: opacity 0.35s ease, r 0.35s ease;
+  }
+
+  .node-dot {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .node-ring {
+    fill: none;
+    stroke-width: 1.4;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.35s ease;
+  }
+
+  .node-label {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--ink-300);
+    transition: fill 0.3s ease;
+  }
+
+  .map-node-link:hover .node-glow {
+    opacity: 0.8;
+    r: 32;
+  }
+
+  .map-node-link:hover .node-dot {
+    transform: scale(1.6);
+  }
+
+  .map-node-link:hover .node-ring {
+    opacity: 0.6;
+    animation: ring-pulse 1.4s ease-out infinite;
+  }
+
+  .map-node-link:hover .node-label {
+    fill: var(--ink-100);
+  }
+
+  @keyframes ring-pulse {
+    0% {
+      r: 8;
+      opacity: 0.6;
+    }
+    100% {
+      r: 22;
+      opacity: 0;
+    }
+  }
+
+  .scroll-cue {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 84px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-500);
+  }
+
+  .scroll-cue span {
+    width: 1px;
+    height: 34px;
+    background: linear-gradient(var(--orange-500), transparent);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-cue span::after {
+    content: '';
+    position: absolute;
+    top: -34px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--orange-400);
+    animation: cue-drop 1.8s ease-in-out infinite;
+  }
+
+  @keyframes cue-drop {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(68px); }
+  }
+
+  @media (min-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr 0.95fr;
+    }
+    .scroll-cue {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const hero = document.querySelector('.hero');
+  const orbs = document.querySelectorAll<HTMLElement>('[data-parallax]');
+
+  hero?.addEventListener('mousemove', (e) => {
+    const evt = e as MouseEvent;
+    const { innerWidth, innerHeight } = window;
+    const relX = (evt.clientX / innerWidth - 0.5) * 2;
+    const relY = (evt.clientY / innerHeight - 0.5) * 2;
+
+    orbs.forEach((orb) => {
+      const strength = parseFloat(orb.dataset.parallax || '0') * 60;
+      gsap.to(orb, {
+        x: relX * strength,
+        y: relY * strength,
+        duration: 1.1,
+        ease: 'power3.out',
+      });
+    });
+  });
+
+  // Word-by-word headline entrance
+  gsap.to('.split-word-inner', {
+    y: '0%',
+    duration: 0.9,
+    ease: 'power4.out',
+    stagger: 0.055,
+    delay: 0.15,
+  });
+
+  // Count-up stats
+  document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+    const target = parseInt(el.dataset.count || '0', 10);
+    const obj = { val: 0 };
+    gsap.to(obj, {
+      val: target,
+      duration: 1.6,
+      delay: 0.6,
+      ease: 'power2.out',
+      onUpdate: () => {
+        el.textContent = String(Math.round(obj.val));
+      },
+    });
+  });
+</script>

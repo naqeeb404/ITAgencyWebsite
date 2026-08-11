@@ -1,0 +1,299 @@
+---
+import { contact, services } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<div class="wa-modal-backdrop" id="wa-modal-backdrop">
+  <div class="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+    <button class="wa-modal-close" id="wa-modal-close" aria-label="Close">
+      <Icon name="close" size={18} />
+    </button>
+
+    <span class="wa-modal-eyebrow">WhatsApp Lead</span>
+    <h3 id="wa-modal-title">Submit &amp; Open WhatsApp</h3>
+
+    <form
+      id="wa-lead-form"
+      name="whatsapp-lead"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="wa-company-website"
+    >
+      <input type="hidden" name="form-name" value="whatsapp-lead" />
+      <p class="wa-hp-field"><label>Don&rsquo;t fill this out: <input name="wa-company-website" /></label></p>
+
+      <div class="wa-form-row">
+        <input type="text" name="name" required placeholder="Full name *" />
+        <input type="text" name="company" required placeholder="Company name *" />
+      </div>
+
+      <div class="wa-form-row">
+        <input type="tel" name="phone" required placeholder="Phone number *" />
+        <input type="email" name="email" required placeholder="Email address *" />
+      </div>
+
+      <select name="service" required>
+        <option value="" disabled selected>Service interest *</option>
+        {services.map((s) => <option value={s.name}>{s.name}</option>)}
+      </select>
+
+      <textarea name="message" rows="4" placeholder="Tell us about your project, goals, timeline..."></textarea>
+
+      <button type="submit" class="wa-submit-btn">
+        <Icon name="whatsapp" size={18} />
+        <span>Submit &amp; Open WhatsApp</span>
+      </button>
+
+      <p class="wa-status" id="wa-status" hidden></p>
+    </form>
+  </div>
+</div>
+
+<style>
+  .wa-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(4, 6, 14, 0.7);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .wa-modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .wa-modal {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #14161f;
+    border-radius: 20px;
+    padding: clamp(24px, 4vw, 40px);
+    box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.6);
+    transform: translateY(24px) scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .wa-modal-backdrop.open .wa-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .wa-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f2f3f7;
+    border: 1px solid #e4e6ee;
+    color: #40434f;
+    cursor: pointer;
+    transition: background 0.25s ease;
+  }
+
+  .wa-modal-close:hover {
+    background: #e8eaf1;
+  }
+
+  .wa-modal-eyebrow {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange-500);
+    margin-bottom: 10px;
+  }
+
+  .wa-modal h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    font-weight: 700;
+    color: #14161f;
+    margin-bottom: 26px;
+  }
+
+  .wa-hp-field {
+    position: absolute;
+    left: -9999px;
+  }
+
+  #wa-lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .wa-form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .wa-modal input,
+  .wa-modal select,
+  .wa-modal textarea {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: #14161f;
+    background: #ffffff;
+    border: 1px solid #d8dae4;
+    border-radius: 10px;
+    padding: 13px 14px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .wa-modal input::placeholder,
+  .wa-modal textarea::placeholder {
+    color: #9a9dac;
+  }
+
+  .wa-modal input:focus,
+  .wa-modal select:focus,
+  .wa-modal textarea:focus {
+    border-color: #1fae63;
+    box-shadow: 0 0 0 3px rgba(31, 174, 99, 0.12);
+  }
+
+  .wa-modal select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2340434f' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  .wa-modal textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  .wa-submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2fe08a, #1fae63);
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 12px 28px -10px rgba(31, 174, 99, 0.6);
+  }
+
+  .wa-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -10px rgba(31, 174, 99, 0.75);
+  }
+
+  .wa-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: default;
+    transform: none;
+  }
+
+  .wa-status {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: #1fae63;
+    text-align: center;
+  }
+
+  @media (min-width: 560px) {
+    .wa-form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<script define:vars={{ waHref: contact.whatsappUAEHref }}>
+  const backdrop = document.getElementById('wa-modal-backdrop');
+  const closeBtn = document.getElementById('wa-modal-close');
+  const form = document.getElementById('wa-lead-form');
+  const status = document.getElementById('wa-status');
+
+  const openModal = () => {
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
+  };
+
+  const closeModal = () => {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    window.__lenis?.start();
+  };
+
+  window.__openWhatsAppModal = openModal;
+
+  closeBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal();
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = form.querySelector('.wa-submit-btn');
+    const data = new FormData(form);
+
+    const name = data.get('name');
+    const company = data.get('company');
+    const phone = data.get('phone');
+    const email = data.get('email');
+    const service = data.get('service');
+    const message = data.get('message');
+
+    const lines = [
+      `Hi GoDesign! I'm ${name} from ${company}.`,
+      `Interested in: ${service}.`,
+      `Phone: ${phone} | Email: ${email}`,
+    ];
+    if (message) lines.push(String(message));
+    const waText = encodeURIComponent(lines.join('\n'));
+    const waUrl = `https://wa.me/${waHref}?text=${waText}`;
+
+    submitBtn.disabled = true;
+
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      });
+    } catch {
+      // Lead capture is best-effort; still proceed to WhatsApp regardless.
+    }
+
+    window.open(waUrl, '_blank', 'noopener');
+    status.textContent = 'Sent! Opening WhatsApp…';
+    status.hidden = false;
+    form.reset();
+    submitBtn.disabled = false;
+    setTimeout(closeModal, 900);
+  });
+</script>

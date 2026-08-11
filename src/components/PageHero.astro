@@ -1,0 +1,162 @@
+---
+import Icon from './Icon.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+  h1: string;
+  subhead: string;
+  accent: string;
+  bgImage: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { crumbs, h1, subhead, accent, bgImage, primaryCta, secondaryCta } = Astro.props;
+---
+
+<section class="page-hero" style={`--page-accent:${accent}`}>
+  <div class="page-hero-bg" aria-hidden="true">
+    <img class="page-hero-photo" src={bgImage} alt="" loading="eager" fetchpriority="high" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-grid-lines"></div>
+  </div>
+
+  <div class="container">
+    <nav class="crumbs reveal" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <>
+          {i > 0 && <span class="crumb-sep">/</span>}
+          {c.href ? <a href={c.href}>{c.label}</a> : <span class="crumb-current">{c.label}</span>}
+        </>
+      ))}
+    </nav>
+
+    <h1 class="page-h1 reveal">{h1}</h1>
+    <p class="page-sub reveal">{subhead}</p>
+
+    {(primaryCta || secondaryCta) && (
+      <div class="page-hero-actions reveal">
+        {primaryCta && (
+          primaryCta.href === '#whatsapp' ? (
+            <button type="button" class="btn btn-primary" data-open-wa-modal>
+              {primaryCta.label} <Icon name="arrow" size={17} />
+            </button>
+          ) : (
+            <a class="btn btn-primary" href={primaryCta.href}>
+              {primaryCta.label} <Icon name="arrow" size={17} />
+            </a>
+          )
+        )}
+        {secondaryCta && (
+          secondaryCta.href === '#whatsapp' ? (
+            <button type="button" class="btn btn-ghost" data-open-wa-modal>{secondaryCta.label}</button>
+          ) : (
+            <a class="btn btn-ghost" href={secondaryCta.href}>{secondaryCta.label}</a>
+          )
+        )}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    z-index: 0;
+    padding-top: clamp(120px, 18vh, 180px);
+    padding-bottom: 70px;
+    overflow: hidden;
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .page-hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    opacity: 0.4;
+  }
+
+  .page-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(50% 40% at 85% 0%, color-mix(in srgb, var(--page-accent) 26%, transparent), transparent 70%),
+      linear-gradient(180deg, rgba(5, 7, 15, 0.55) 0%, rgba(5, 7, 15, 0.85) 60%, var(--navy-950) 100%);
+  }
+
+  .page-grid-lines {
+    position: absolute;
+    inset: -1px;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 30% 10%, black 30%, transparent 85%);
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-500);
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+  }
+
+  .crumbs a {
+    color: var(--ink-500);
+    transition: color 0.25s ease;
+  }
+
+  .crumbs a:hover {
+    color: var(--page-accent);
+  }
+
+  .crumb-current {
+    color: var(--ink-300);
+  }
+
+  .crumb-sep {
+    opacity: 0.4;
+  }
+
+  .page-h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    max-width: 18ch;
+  }
+
+  .page-sub {
+    margin-top: 20px;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: var(--ink-300);
+    max-width: 56ch;
+  }
+
+  .page-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .page-hero :global(.btn-primary) {
+    background: linear-gradient(135deg, var(--page-accent), color-mix(in srgb, var(--page-accent) 70%, black));
+    box-shadow: 0 8px 30px -8px color-mix(in srgb, var(--page-accent) 60%, transparent);
+  }
+</style>

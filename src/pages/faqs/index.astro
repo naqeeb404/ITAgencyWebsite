@@ -1,0 +1,135 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { faqs } from '../../data/site';
+
+const allQA = faqs.flatMap((g) => g.items);
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allQA.map((qa) => ({
+    '@type': 'Question',
+    name: qa.q,
+    acceptedAnswer: { '@type': 'Answer', text: qa.a },
+  })),
+};
+---
+
+<Layout
+  title="Digital Agency UAE FAQs | GoDesign"
+  description="Answers on pricing, timelines and remote delivery for web, CRM and automation across the emirates."
+  slug="/faqs/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'FAQs' }]}
+    h1="Frequently asked questions"
+    subhead="Pricing, timelines, process and support &mdash; the things people actually ask before booking a call."
+    accent="var(--orange-500)"
+    bgImage="/images/services/ai-automation.jpg"
+    primaryCta={{ label: 'Ask Us Directly', href: '#whatsapp' }}
+  />
+
+  <section class="faq-section">
+    <div class="container">
+      {faqs.map((group, gi) => (
+        <div class="faq-group reveal" style={`transition-delay:${gi * 60}ms`}>
+          <h2>{group.group}</h2>
+          <div class="faq-list">
+            {group.items.map((item, i) => (
+              <details class="faq-item" open={gi === 0 && i === 0}>
+                <summary>
+                  <span>{item.q}</span>
+                  <span class="faq-chevron"><Icon name="chevron" size={18} /></span>
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTASection />
+</Layout>
+
+<style>
+  .faq-section {
+    padding-block: var(--section-pad);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .faq-group {
+    max-width: 780px;
+    margin-inline: auto;
+    margin-bottom: 52px;
+  }
+
+  .faq-group h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--orange-400);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4px 22px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .faq-item[open] {
+    border-color: rgba(245, 130, 31, 0.3);
+    background: rgba(255, 255, 255, 0.045);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 18px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink-100);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ink-500);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+    color: var(--orange-400);
+  }
+
+  .faq-item p {
+    padding-bottom: 20px;
+    color: var(--ink-300);
+    font-size: 14.5px;
+    line-height: 1.65;
+    max-width: 60ch;
+  }
+</style>

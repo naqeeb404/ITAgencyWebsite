@@ -1,0 +1,303 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CustomSelect from '../../components/CustomSelect.astro';
+import { services, contact } from '../../data/site';
+---
+
+<Layout
+  title="Contact | Digital Agency UAE | GoDesign"
+  description="Tell us what you need. We reply with a local plan, timeline and quote."
+  slug="/contact/"
+>
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+    h1="Contact GoDesign UAE"
+    subhead="Tell us what you need. We reply with a local plan, timeline and quote, and open WhatsApp so we can keep talking right away."
+    accent="var(--orange-500)"
+    bgImage="/images/services/crm.jpg"
+  />
+
+  <section class="contact-section">
+    <div class="container contact-grid">
+      <form
+        class="contact-form reveal"
+        id="contact-form"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="company-website"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hp-field"><label>Don&rsquo;t fill this out: <input name="company-website" /></label></p>
+
+        <div class="form-row">
+          <label>
+            <span>Full name</span>
+            <input type="text" name="name" required placeholder="Your name" />
+          </label>
+          <label>
+            <span>Company name</span>
+            <input type="text" name="company" required placeholder="Your company" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span>Phone number</span>
+            <input type="tel" name="phone" required placeholder="+971 5X XXX XXXX" />
+          </label>
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" required placeholder="you@company.com" />
+          </label>
+        </div>
+
+        <label>
+          <span>Service interest</span>
+          <CustomSelect
+            name="service"
+            options={services.map((s) => s.name)}
+            placeholder="Select a service"
+            required
+          />
+        </label>
+
+        <label class="full">
+          <span>Message</span>
+          <textarea name="message" rows="5" placeholder="Tell us about your project, goals, timeline..."></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary" id="contact-submit">
+          <Icon name="whatsapp" size={17} /> Submit &amp; Open WhatsApp
+        </button>
+
+        <p class="form-status" id="contact-status" hidden></p>
+      </form>
+
+      <aside class="contact-side reveal">
+        <div class="side-card">
+          <span class="side-label">WhatsApp</span>
+          <a class="side-value" href={`https://wa.me/${contact.whatsappUAEHref}`} target="_blank" rel="noopener">
+            {contact.whatsappUAE}
+          </a>
+          <p class="side-note">Fastest way to reach us. Real replies, not a bot queue.</p>
+        </div>
+
+        <div class="side-card">
+          <span class="side-label">Email</span>
+          <a class="side-value" href={`mailto:${contact.email}`}>{contact.email}</a>
+        </div>
+
+        <div class="side-card">
+          <span class="side-label">Book directly</span>
+          <a class="side-value" href={contact.bookingUrl} target="_blank" rel="noopener">
+            30-minute discovery call <Icon name="arrow" size={14} />
+          </a>
+        </div>
+
+        <div class="side-card">
+          <span class="side-label">Studios</span>
+          <p class="side-note">{contact.addressUAE}</p>
+          <p class="side-note">{contact.addressPK}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-section {
+    padding-block: var(--section-pad) calc(var(--section-pad) + 30px);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink-300);
+  }
+
+  label.full {
+    width: 100%;
+  }
+
+  input,
+  textarea {
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: var(--ink-100);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 13px 14px;
+    outline: none;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-500);
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: var(--orange-500);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .contact-form button[type='submit'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .form-status {
+    text-align: center;
+    font-size: 13px;
+    color: var(--orange-400);
+  }
+
+  .contact-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .side-card {
+    padding: 22px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .side-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-500);
+    margin-bottom: 10px;
+  }
+
+  .side-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink-100);
+    transition: color 0.25s ease;
+  }
+
+  .side-value:hover {
+    color: var(--orange-400);
+  }
+
+  .side-note {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-500);
+    line-height: 1.5;
+  }
+
+  @media (min-width: 640px) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .contact-grid {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+</style>
+
+<script define:vars={{ waHref: contact.whatsappUAEHref }}>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('contact-status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('contact-submit');
+    const data = new FormData(form);
+
+    const name = data.get('name');
+    const company = data.get('company');
+    const phone = data.get('phone');
+    const email = data.get('email');
+    const service = data.get('service');
+    const message = data.get('message');
+
+    if (!service) {
+      return;
+    }
+
+    const lines = [
+      `Hi GoDesign! I'm ${name} from ${company}.`,
+      `Interested in: ${service}.`,
+      `Phone: ${phone} | Email: ${email}`,
+    ];
+    if (message) lines.push(String(message));
+    const waText = encodeURIComponent(lines.join('\n'));
+    const waUrl = `https://wa.me/${waHref}?text=${waText}`;
+
+    submitBtn.disabled = true;
+
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      });
+    } catch {
+      // Lead capture is best-effort; still proceed to WhatsApp regardless.
+    }
+
+    window.open(waUrl, '_blank', 'noopener');
+    status.textContent = 'Sent! Opening WhatsApp…';
+    status.hidden = false;
+    form.reset();
+    submitBtn.disabled = false;
+  });
+</script>

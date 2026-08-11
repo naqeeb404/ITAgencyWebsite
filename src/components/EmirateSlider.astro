@@ -1,0 +1,311 @@
+---
+import { emirates, getEmirateImage } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="emirates-section" id="emirates">
+  <div class="container">
+    <div class="emirates-head">
+      <div class="section-head">
+        <h2 class="reveal">Seven emirates. <span class="grad-text">One local playbook.</span></h2>
+        <p class="reveal">Every city gets its own page, its own context and its own accent &mdash; not a copy-paste template.</p>
+      </div>
+      <div class="slider-nav reveal">
+        <button class="slider-btn" id="emirates-prev" aria-label="Previous emirate" type="button">
+          <Icon name="arrow" size={18} />
+        </button>
+        <button class="slider-btn" id="emirates-next" aria-label="Next emirate" type="button">
+          <Icon name="arrow" size={18} />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container slider-container">
+    <div class="emirates-slider" id="emirates-slider">
+      {emirates.map((e, i) => (
+        <a href={`/${e.slug}/`} class="slide-card reveal" style={`--accent:${e.accent}; transition-delay:${(i % 4) * 60}ms`}>
+          <div class="slide-image">
+            <img src={getEmirateImage(e)} alt="" loading="lazy" draggable="false" />
+            <div class="slide-overlay"></div>
+            <span class="slide-num">0{i + 1}</span>
+          </div>
+          <div class="slide-body">
+            <h3>{e.name}</h3>
+            <p>{e.blurb}</p>
+            <span class="slide-link">
+              Explore {e.name} <Icon name="arrow" size={14} />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="slider-progress reveal">
+      <div class="progress-track">
+        <div class="progress-fill" id="emirates-progress"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .emirates-section {
+    position: relative;
+    z-index: 0;
+    padding-block: var(--section-pad);
+  }
+
+  .emirates-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .emirates-head .section-head {
+    margin-bottom: 0;
+  }
+
+  .slider-nav {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+
+  .slider-btn {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--ink-100);
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .slider-btn:first-child :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .slider-btn:hover:not(:disabled) {
+    background: var(--orange-500);
+    border-color: var(--orange-500);
+    color: var(--navy-950);
+    transform: translateY(-2px);
+  }
+
+  .slider-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .slider-container {
+    overflow: visible;
+  }
+
+  .emirates-slider {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    cursor: grab;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    user-select: none;
+  }
+
+  .emirates-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .emirates-slider.dragging {
+    cursor: grabbing;
+  }
+
+  .slide-card {
+    display: block;
+    flex: 0 0 auto;
+    width: min(380px, 78vw);
+    scroll-snap-align: start;
+  }
+
+  .slide-image {
+    position: relative;
+    height: clamp(320px, 42vw, 440px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+
+  .slide-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, color-mix(in srgb, var(--accent) 32%, transparent), transparent 55%),
+      linear-gradient(0deg, rgba(5, 7, 15, 0.8) 0%, rgba(5, 7, 15, 0.05) 45%, rgba(5, 7, 15, 0.2) 100%);
+  }
+
+  .slide-num {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .slide-body {
+    padding-top: 24px;
+  }
+
+  .slide-body h3 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+  }
+
+  .slide-body p {
+    color: var(--ink-500);
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 34ch;
+  }
+
+  .slide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.3s ease, transform 0.3s ease, gap 0.3s ease;
+  }
+
+  .slide-card:hover .slide-image img {
+    transform: scale(1.08);
+  }
+
+  .slide-card:hover .slide-link {
+    opacity: 1;
+    transform: translateX(0);
+    gap: 12px;
+  }
+
+  .slider-progress {
+    margin-top: 44px;
+  }
+
+  .progress-track {
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 14%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--orange-400), var(--orange-600));
+    transition: width 0.15s linear;
+  }
+</style>
+
+<script>
+  const slider = document.getElementById('emirates-slider');
+  const prevBtn = document.getElementById('emirates-prev') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('emirates-next') as HTMLButtonElement | null;
+  const progressFill = document.getElementById('emirates-progress');
+
+  if (slider) {
+    let isDown = false;
+    let moved = false;
+    let startX = 0;
+    let scrollStart = 0;
+    const DRAG_THRESHOLD = 8;
+
+    const step = () => {
+      const card = slider.querySelector<HTMLElement>('.slide-card');
+      if (!card) return 360;
+      const gap = parseFloat(getComputedStyle(slider).columnGap || '22');
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const updateUI = () => {
+      const max = slider.scrollWidth - slider.clientWidth;
+      const pct = max > 0 ? (slider.scrollLeft / max) * 100 : 0;
+      if (progressFill) progressFill.style.width = `${Math.max(8, pct)}%`;
+      if (prevBtn) prevBtn.disabled = slider.scrollLeft < 4;
+      if (nextBtn) nextBtn.disabled = slider.scrollLeft > max - 4;
+    };
+
+    slider.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      isDown = true;
+      moved = false;
+      startX = e.pageX;
+      scrollStart = slider.scrollLeft;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDown = false;
+      slider.classList.remove('dragging');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (!moved && Math.abs(dx) > DRAG_THRESHOLD) {
+        moved = true;
+        slider.classList.add('dragging');
+      }
+      if (moved) {
+        e.preventDefault();
+        slider.scrollLeft = scrollStart - dx;
+      }
+    });
+
+    // Only suppress the click-through navigation when a real drag happened.
+    slider.addEventListener(
+      'click',
+      (e) => {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      },
+      true
+    );
+
+    prevBtn?.addEventListener('click', () => slider.scrollBy({ left: -step(), behavior: 'smooth' }));
+    nextBtn?.addEventListener('click', () => slider.scrollBy({ left: step(), behavior: 'smooth' }));
+
+    slider.addEventListener('scroll', updateUI, { passive: true });
+    updateUI();
+  }
+</script>

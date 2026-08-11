@@ -1,0 +1,122 @@
+---
+import { testimonials } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="reveal">What local teams <span class="grad-text">say after launch.</span></h2>
+      <p class="reveal">Placeholder quotes for now &mdash; swap in real client feedback once your first UAE projects ship.</p>
+    </div>
+
+    <div class="testimonial-track-wrap">
+      <div class="testimonial-track">
+        {[...testimonials, ...testimonials].map((t, i) => (
+          <figure class="testimonial-card">
+            <Icon name="quote" size={26} />
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>
+              <img src={t.avatar} alt="" width="44" height="44" loading="lazy" />
+              <span>
+                <strong>{t.name}</strong>
+                <em>{t.role}</em>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-section {
+    padding-block: var(--section-pad);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  .testimonial-track-wrap {
+    position: relative;
+    margin-inline: calc(-1 * clamp(20px, 5vw, 48px));
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+
+  .testimonial-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    padding-inline: clamp(20px, 5vw, 48px);
+    animation: testimonial-scroll 42s linear infinite;
+  }
+
+  .testimonial-track-wrap:hover .testimonial-track {
+    animation-play-state: paused;
+  }
+
+  .testimonial-card {
+    width: min(380px, 82vw);
+    flex-shrink: 0;
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--orange-400);
+  }
+
+  .testimonial-card blockquote {
+    margin-top: 16px;
+    color: var(--ink-300);
+    font-size: 14.5px;
+    line-height: 1.65;
+    min-height: 108px;
+  }
+
+  .testimonial-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .testimonial-card img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .testimonial-card figcaption span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .testimonial-card strong {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    color: var(--ink-100);
+  }
+
+  .testimonial-card em {
+    font-style: normal;
+    font-size: 12px;
+    color: var(--ink-500);
+  }
+
+  @keyframes testimonial-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-track {
+      animation: none;
+      flex-wrap: wrap;
+    }
+  }
+</style>

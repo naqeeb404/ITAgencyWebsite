@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Brand core */
+  --navy-950: #05070f;
+  --navy-900: #0a0e1f;
+  --navy-800: #10152b;
+  --navy-700: #171d3a;
+  --navy-600: #232b52;
+  --navy-500: #333d70;
+  --ink-100: #f4f6ff;
+  --ink-300: #b7bcd6;
+  --ink-500: #7d84a8;
+
+  --orange-500: #f5821f;
+  --orange-400: #ff9d3d;
+  --orange-600: #d9660c;
+
+  /* Per-emirate accents */
+  --acc-dubai: #f5821f;
+  --acc-abudhabi: #ffb23d;
+  --acc-sharjah: #ff5d73;
+  --acc-ajman: #2fd9c4;
+  --acc-rak: #3ea6ff;
+  --acc-fujairah: #b98bff;
+  --acc-uaq: #8de85a;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --container: 1320px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --section-pad: clamp(56px, 7vw, 96px);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--navy-950);
+}
+
+body {
+  background: var(--navy-950);
+  color: var(--ink-100);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+  position: relative;
+}
+
+::selection {
+  background: var(--orange-500);
+  color: var(--navy-950);
+}
+
+/* Shared section heading block */
+.section-head {
+  max-width: 640px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.section-head h2 {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.section-head p {
+  color: var(--ink-300);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Reusable gradient text */
+.grad-text {
+  background: linear-gradient(95deg, var(--ink-100) 20%, var(--orange-400) 60%, var(--orange-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange-400), var(--orange-600));
+  color: var(--navy-950);
+  box-shadow: 0 8px 30px -8px rgba(245, 130, 31, 0.65);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 40px -8px rgba(245, 130, 31, 0.85);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--ink-100);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-3px);
+}
+
+.eyebrow {
+  display: none;
+}
+
+/* Scroll reveal base state (GSAP toggles .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

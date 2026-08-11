@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import WhatsAppLeadModal from './WhatsAppLeadModal.astro';
+---
+
+<button
+  type="button"
+  class="wa-popup"
+  id="wa-popup-trigger"
+  aria-label="Chat with GoDesign on WhatsApp"
+>
+  <span class="wa-ping"></span>
+  <Icon name="whatsapp" size={26} />
+</button>
+
+<WhatsAppLeadModal />
+
+<style>
+  .wa-popup {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 200;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2fe08a, #1fae63);
+    color: #06170f;
+    box-shadow: 0 10px 34px -8px rgba(31, 174, 99, 0.7);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  }
+
+  .wa-popup:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 16px 44px -8px rgba(31, 174, 99, 0.85);
+  }
+
+  .wa-ping {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #2fe08a;
+    opacity: 0.55;
+    animation: wa-pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes wa-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wa-ping {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const trigger = document.getElementById('wa-popup-trigger');
+  trigger?.addEventListener('click', () => {
+    (window as any).__openWhatsAppModal?.();
+  });
+</script>

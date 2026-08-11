@@ -1,0 +1,279 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { emirates, services, getEmiratePageMeta } from '../../data/site';
+
+export function getStaticPaths() {
+  return emirates.map((emirate) => ({
+    params: { emirate: emirate.slug },
+    props: { emirate },
+  }));
+}
+
+const { emirate } = Astro.props;
+const meta = getEmiratePageMeta(emirate);
+const emirateIndex = emirates.findIndex((e) => e.slug === emirate.slug);
+const skyline = emirateIndex % 2 === 0 ? '/images/emirates/skyline-1.jpg' : '/images/emirates/skyline-2.jpg';
+---
+
+<Layout title={meta.metaTitle} description={meta.metaDescription} slug={`/${emirate.slug}/`}>
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: emirate.name }]}
+    h1={meta.h1}
+    subhead={`Web development, SEO, WhatsApp automation and CRM for businesses in ${emirate.name}. Local context, global delivery standards.`}
+    accent={emirate.accent}
+    bgImage={skyline}
+    primaryCta={{ label: 'Get a Tailored Plan', href: '#whatsapp' }}
+    secondaryCta={{ label: 'See Services', href: '#emirate-services' }}
+  />
+
+  <section class="local-context" style={`--page-accent:${emirate.accent}`}>
+    <div class="container context-grid">
+      <div class="context-block reveal">
+        <h2>Built for {emirate.name}&rsquo;s economy</h2>
+        <p class="context-intro">
+          {emirate.name} runs on a different mix of industries than the rest of the UAE.
+          We write for that mix instead of reusing a generic template across every emirate.
+        </p>
+
+        <div class="tag-group">
+          <span class="tag-label">Local industries</span>
+          <div class="tags">
+            {emirate.industries.map((ind) => <span class="tag">{ind}</span>)}
+          </div>
+        </div>
+
+        <div class="tag-group">
+          <span class="tag-label">Free zones</span>
+          <div class="tags">
+            {emirate.freeZones.map((fz) => <span class="tag tag-accent">{fz}</span>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="usecase-block reveal">
+        <h3>What we build here</h3>
+        <ul class="usecase-list">
+          {emirate.useCases.map((uc) => (
+            <li>
+              <Icon name="check" size={16} />
+              <span>{uc}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="proof-stat">{emirate.proofStat}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="emirate-services" id="emirate-services">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="reveal">Five services in <span class="grad-text">{emirate.name}.</span></h2>
+        <p class="reveal">Pick one to see it framed specifically for {emirate.name} businesses.</p>
+      </div>
+
+      <div class="mini-service-grid">
+        {services.map((s, i) => (
+          <a href={`/${emirate.slug}/${s.slug}/`} class="mini-service-card reveal" style={`--accent:${emirate.accent}; transition-delay:${(i % 5) * 60}ms`}>
+            <span class="mini-service-icon"><Icon name={s.icon as any} size={20} /></span>
+            <span class="mini-service-body">
+              <strong>{s.name}</strong>
+              <em>{s.desc}</em>
+            </span>
+            <span class="mini-service-arrow"><Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</Layout>
+
+<style>
+  .local-context {
+    padding-block: var(--section-pad);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .context-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .context-block h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    margin-bottom: 16px;
+  }
+
+  .context-intro {
+    color: var(--ink-300);
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 56ch;
+    margin-bottom: 30px;
+  }
+
+  .tag-group {
+    margin-bottom: 22px;
+  }
+
+  .tag-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-500);
+    margin-bottom: 12px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    color: var(--ink-300);
+  }
+
+  .tag-accent {
+    border-color: color-mix(in srgb, var(--page-accent) 45%, transparent);
+    color: var(--page-accent);
+    background: color-mix(in srgb, var(--page-accent) 12%, transparent);
+  }
+
+  .usecase-block {
+    padding: 28px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .usecase-block h3 {
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+
+  .usecase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+  }
+
+  .usecase-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink-300);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .usecase-list :global(svg) {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--page-accent);
+  }
+
+  .proof-stat {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--page-accent);
+  }
+
+  .emirate-services {
+    padding-block: var(--section-pad);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .mini-service-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mini-service-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background 0.35s ease;
+  }
+
+  .mini-service-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent);
+  }
+
+  .mini-service-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+  }
+
+  .mini-service-body strong {
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    color: var(--ink-100);
+  }
+
+  .mini-service-body em {
+    font-style: normal;
+    font-size: 13px;
+    color: var(--ink-500);
+  }
+
+  .mini-service-arrow {
+    color: var(--ink-500);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+  }
+
+  .mini-service-card:hover {
+    transform: translateX(6px);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .mini-service-card:hover .mini-service-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  @media (min-width: 860px) {
+    .context-grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .mini-service-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
